@@ -1,0 +1,36 @@
+### **1. What is the Node.js Event Loop?**
+
+- **Event Loop:** The mechanism that allows Node.js to perform non-blocking operations on a single thread.
+- **How it works:** When the call stack is empty, it pushes the waiting callbacks to the stack to be executed.
+- **Main phases:** Timers, Pending Callbacks, Poll, Check and Close Callbacks.
+
+
+### **2. What is Libuv and what role does it play in Node.js?**
+
+- **Libuv:** A C library used by Node.js to handle asynchronous I/O.
+- **Role:** It provides the event loop and the thread pool, and handles operations such as file system, networking and timers.
+
+
+### **3. How does Node.js handle asynchronous operations under the hood?**
+
+Node.js passes the operation to libuv, which executes it using the operating system or the thread pool while the main thread continues running. When the operation finishes, its callback is added to a queue, and the event loop executes it when the call stack is empty.
+
+
+### **4. What is the difference between the Call Stack, Event Queue and Event Loop?**
+
+- **Call Stack:** Holds the functions that are currently being executed (LIFO).
+- **Event Queue:** Holds the callbacks that are waiting to be executed (FIFO).
+- **Event Loop:** Moves callbacks from the queue to the call stack when it is empty.
+
+
+### **5. What is the Node.js Thread Pool and how to set its size?**
+
+- **Thread Pool:** A group of threads provided by libuv to run heavy tasks, such as file system and crypto operations, without blocking the main thread.
+- **Setting the size:** The default size is 4, and it can be changed using the `UV_THREADPOOL_SIZE` environment variable.
+- **Note:** The variable must be set before the thread pool is used, preferably when starting the application.
+
+
+### **6. How does Node.js handle blocking and non-blocking code execution?**
+
+- **Blocking Code:** Runs on the main thread and stops the execution of the next lines until it finishes.
+- **Non-Blocking Code:** Is handed to libuv, so execution continues, and its callback runs later through the event loop.
